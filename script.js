@@ -384,7 +384,7 @@ async function initActivities() {
         <p>${esc(a.desc || "")}</p>
         ${a.comingSoon || !a.file
           ? `<span class="soon-tag"><i class="fa-regular fa-clock"></i> בקרוב</span>`
-          : `<a class="btn btn-primary" href="${esc(a.file)}" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> להורדת ההפעלה</a>`}
+          : `<a class="btn btn-primary" href="${esc(a.file)}" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> להורדת ההפעלה</a>${a.play ? ` <a class="btn" href="${esc(a.play)}"><i class="fa-solid fa-gamepad"></i> לשחק באתר</a>` : ""}`}
       </div>
     </article>`).join("");
 }

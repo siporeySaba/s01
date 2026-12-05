@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f1a33">
+<title>מבצע פך השמן – חדר בריחה ביתי לחנוכה | סיפורי סבא</title>
+<meta name="description" content="מבצע פך השמן: חדר בריחה ביתי לחנוכה לילדים בגילאי 6–14. כרטיסיות, חידות, משימות וסיפור, עם חלונית בדיקה לבדיקת התשובות.">
+<link rel="canonical" href="https://siporeysaba.com/pach-hashemen.html">
+<link rel="icon" href="img/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+:root{--navy:#0f1a33;--gold:#d8891c;--gold-soft:#fff6e2;--line:#eadfcd;--bg:#faf5ec;--ok:#1f8a5b;--bad:#c0392b;--ink:#1f1a16;--blue-soft:#eef2fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Rubik",system-ui,Arial,sans-serif;line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 48px}
+header.top{background:var(--navy);color:#fff;text-align:center;padding:22px 16px 26px}
+header.top a{color:#f6d28a;text-decoration:none;font-size:.9rem}
+header.top h1{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:2.2rem;margin:6px 0 2px}
+header.top .sub{color:#f6d28a;font-weight:600;font-size:1.1rem}
+header.top p{margin:4px 0 0;color:#d6dbe8}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:16px 0}
+.box h2{font-family:"Frank Ruhl Libre",serif;margin:0 0 6px;color:var(--navy)}
+details.box summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.drops{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.drop{width:46px;text-align:center}
+.drop svg{width:46px;height:60px;display:block}
+.drop .l{font-size:1.5rem;font-weight:900;color:var(--navy);margin-top:-44px;height:40px;line-height:40px;position:relative}
+.drop .no{display:inline-block;margin-top:6px;background:var(--navy);color:#fff;border-radius:50%;width:22px;height:22px;line-height:22px;font-size:.8rem;font-weight:700}
+.drop.full path{fill:#ffd24a;stroke:#b8860b}
+.drop path{fill:#fffdf5;stroke:var(--navy);stroke-width:2.5;transition:fill .4s}
+.sentence{text-align:center;font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:1.7rem;color:var(--gold);min-height:2.2rem}
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 20px;margin:18px 0;break-inside:avoid}
+.card.done{border-color:var(--ok)}
+.card .cn{color:#7a6a55;font-size:.85rem;font-weight:600;margin-bottom:2px}
+.card h3{font-family:"Frank Ruhl Libre",serif;font-size:1.5rem;margin:0 0 8px;color:var(--navy)}
+.card h3::before{content:"💧 ";font-size:1.1rem}
+.card p{margin:.35em 0}
+.task{background:var(--blue-soft);border-inline-start:5px solid var(--navy);border-radius:10px;padding:8px 14px;margin:12px 0}
+.task b.t{display:block;color:var(--navy)}
+.riddle{background:var(--gold-soft);border:1.5px solid #e6c37a;border-radius:12px;padding:10px 14px;margin:12px 0}
+.riddle b.t{color:var(--navy)}
+.riddle .ans{font-weight:700;color:var(--navy);margin-top:4px}
+.win{margin-top:10px;border-top:2px dashed var(--navy);padding-top:8px}
+.win small{display:block;color:#7a6a55;margin-bottom:6px}
+.doors{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.door{display:flex;flex-direction:column;gap:3px;text-align:center}
+.door .num{background:var(--blue-soft);border:1.5px solid var(--navy);border-radius:8px;font-weight:700;font-size:.85rem;color:var(--navy)}
+.door button{all:unset;cursor:pointer;height:52px;border-radius:8px;border:2px dashed var(--bad);background:var(--gold-soft);color:var(--gold);font-weight:900;font-size:1.4rem;display:flex;align-items:center;justify-content:center;gap:3px;transform-origin:top}
+.door button:hover{background:#ffeab8}
+.door button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.door.open button{cursor:default;border-style:solid;color:var(--navy)}
+.door.open.yes button{background:#d8f3e5;border-color:var(--ok)}
+.door.open.no button{background:#fbe0dc;border-color:var(--bad)}
+.door button .let{font-size:1.5rem;line-height:1}
+.door button .mk{font-size:.95rem;font-weight:700}
+.door.yes .mk{color:var(--ok)}.door.no .mk{color:var(--bad)}
+.door button.flip{animation:lift .4s ease}
+@keyframes lift{from{transform:perspective(300px) rotateX(-80deg)}to{transform:perspective(300px) rotateX(0)}}
+.msg{min-height:1.5em;margin-top:6px;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--bad)}
+.next{display:flex;gap:6px;align-items:center;font-weight:700;color:var(--navy);margin-top:10px}
+.next .hide{color:#7a6a55;font-weight:400;font-size:.9rem}
+.finale{background:var(--navy);color:#fff;text-align:center;border-radius:18px;padding:18px;margin:18px 0}
+.finale .big{font-family:"Frank Ruhl Libre",serif;font-size:2rem;color:#f6d28a;font-weight:900}
+.tools{text-align:center}
+.tools button{font:inherit;font-weight:600;cursor:pointer;background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:10px;padding:8px 18px;margin:6px}
+footer{text-align:center;color:#7a6a55;font-size:.85rem;margin-top:26px}
+@media(max-width:560px){.doors{grid-template-columns:repeat(5,1fr)}header.top h1{font-size:1.7rem}}
+@media print{header.top a,.tools,.win,.msg,#parents{display:none}.card{border-color:#999}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XWX9C43JV9"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-XWX9C43JV9');
+</script>
+<script data-goatcounter="https://siporeysaba.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top">
+  <a href="activities.html">→ חזרה להפעלות</a>
+  <h1>מבצע פך השמן</h1>
+  <div class="sub">חדר בריחה ביתי לחנוכה</div>
+  <p>לילדים בגילאי 6–14 · הקטנים משחקים יחד עם הגדולים<br>כשעה של משחק, חידות, משימות וסיפור</p>
+</header>
+<div class="wrap">
+
+  <details class="box" id="parents">
+    <summary>להורים בלבד: איך מכינים את המשחק?</summary>
+    <ol>
+      <li>מדפיסים את הכרטיסיות (כפתור "הדפסה" למטה) וגוזרים אותן. אפשר גם לשחק ישירות במסך.</li>
+      <li>נותנים לילדים את כרטיסייה 0 ועפרונות. לכל חידה יש חלונית בדיקה בדף, ולמי שמדפיס יש גם דף בדיקה וחלונית גזירה.</li>
+      <li>מחביאים כל כרטיסייה במקום שכתוב בכרטיסייה שלפניה.</li>
+      <li>מכינים: סביבון, קרטון או צלחות, טושים, ספרים, בקבוק סגור, ומטמון קטן.</li>
+    </ol>
+    <b>איפה מחביאים?</b>
+    <ol start="1" style="margin:4px 0 0">
+      <li>1: מתחת לכרית בסלון</li><li>2: ליד החנוכייה</li><li>3: בארון הנעליים</li><li>4: בקופסת המשחקים</li><li>5: ליד דלת הכניסה</li><li>6: בחדר הילדים, מתחת לכרית</li><li>7: במטבח, ליד המקרר</li><li>8: ליד החלון</li><li>9: על שולחן האוכל</li>
+    </ol>
+  </details>
+
+  <section class="box" aria-label="לוח המשחק">
+    <h2>לוח המשחק: פך השמן – המשפט הסודי</h2>
+    <div>כשפותרים חידה ופותחים את הדלת הנכונה, האות הסודית נכנסת לטיפה המתאימה. כשכל 8 הטיפות מלאות, תגלו את המשפט הסודי!</div>
+    <div class="drops" id="drops"></div>
+    <div class="sentence" id="sentence" aria-live="polite"></div>
+  </section>
+
+  <div id="cards"></div>
+
+  <section class="finale" id="finale" hidden>
+    <div class="big">נס גדול היה פה!</div>
+    <p>כל הטיפות מלאות והפך מלא. קראו יחד בקול גדול את המשפט הסודי, ואז סדרו את הכרטיסיות לפי המספרים וספרו לאבא ולאמא את סיפור חנוכה: כל אחד מספר כרטיסייה אחת.</p>
+  </section>
+
+  <div class="tools"><button type="button" id="reset">מתחילים מחדש</button> <button type="button" onclick="window.print()">הדפסה</button></div>
+  <footer>© סיפורי סבא · מותר להדפיס, לפרסם ולהפיץ</footer>
+</div>
+
+<script>
+const DROP_OF=[1,5,2,4,3,6,7,8];            // לאיזו טיפה נכנסת האות של כל חידה
+const SENTENCE_LETTERS="חנוכה שמח";
+const CARDS=[
+ {n:0,t:"תחילת המסע: הספר נעול!",
+  p:["סבא חיים הוריד מהמדף ספר ישן עם כריכה כחולה, ועליה ציור של פך שמן קטן.",
+     "\"ילדים,\" לחש סבא, \"מי שפותח את הספר הזה – נכנס לתוך הסיפור.\"",
+     "\"גם לסיפור של חנוכה?\" שאלה נויה. \"בדיוק לשם.\"",
+     "האותיות התחילו לנצנץ, ופתאום כולם היו... בתוך הסיפור!",
+     "\"ואיך יוצאים מפה?\" שאל זיו בבהלה. \"ויש פה סופגניות?\"",
+     "\"כדי לצאת,\" הסביר סבא, \"צריך לאסוף שמונה טיפות שמן ולגלות את המשפט הסודי.\""],
+  task:"קחו את לוח המשחק, דף הבדיקה וחלונית הבדיקה. בכל כרטיסייה יש חידה. פתרו אותה, הניחו את החלונית על השורה של החידה והרימו את הדלת שמתחת לתשובה: ✓ – מצאתם את האות הסודית! ✗ – נסו שוב. כשכל 8 הטיפות מלאות – תגלו את המשפט הסודי ותצאו מהספר!",
+  next:"מתחת לכרית בסלון"},
+ {n:1,t:"הגזירות של אנטיוכוס",
+  p:["\"לפני הרבה שנים,\" סיפר סבא, \"שלט בארץ ישראל מלך יווני רשע בשם אנטיוכוס.\"",
+     "\"הוא גזר גזירות: אסור לשמור שבת, אסור לעשות ברית מילה ואסור ללמוד תורה.\"",
+     "\"אסור ללמוד תורה?!\" נבהל אחיה. \"אז מה עשו?\"",
+     "\"היהודים לא ויתרו. התורה הייתה חשובה להם יותר מהכול.\"",
+     "\"גם אני לא מוותר,\" הכריז זיו. \"בעיקר לא על סופגניות.\""],
+  task:"כל אחד אומר בעל פה פסוק או ברכה שהוא יודע. הקטנים אומרים יחד עם כולם: \"שמע ישראל ה' אלוקינו ה' אחד\".",
+  r:{a:"כמה גזירות גזר אנטיוכוס בסיפור של סבא?",b:"כמה ימים חוגגים חנוכה?",op:"+"},
+  next:"ליד החנוכייה"},
+ {n:2,t:"מתתיהו במודיעין",
+  p:["\"בכפר מודיעין גר כהן זקן וגיבור בשם מתתיהו,\" המשיך סבא.",
+     "\"היו לו חמישה בנים: יוחנן, שמעון, יהודה, אלעזר ויונתן.\"",
+     "\"כשהיוונים הגיעו לכפר, מתתיהו עמד וקרא בקול: מי לה' אליי!\"",
+     "\"וכולם באו?\" שאל נטע.",
+     "\"כל מי שאהב את התורה – רץ אליו.\""],
+  task:"אחד מבני הבית קורא בקול \"מי לה' אליי!\" וכולם רצים לעמוד לידו. שחקו כמה סבבים – בכל פעם מישהו אחר קורא, גם הקטנים!",
+  r:{a:"כמה בנים היו למתתיהו?",b:"כמה מילים יש בקריאה \"מי לה' אליי\"?",op:"+"},
+  next:"בארון הנעליים"},
+ {n:3,t:"לומדים במערות",
+  p:["\"מתתיהו ובניו ברחו להרים והסתתרו במערות,\" סיפר סבא.",
+     "\"והילדים המשיכו ללמוד תורה – בסתר.\"",
+     "\"ומה עשו כשהגיעו חיילים?\" שאל אורי עוז.",
+     "\"מספרים שהחביאו את הספרים והוציאו סביבונים, כאילו הם רק משחקים.\"",
+     "\"גאוני!\" קרא זיו. \"אז הסביבון הוא בעצם... תחפושת!\""],
+  task:"שבו בעיגול עם ספרים פתוחים. כשאבא או אמא קוראים \"יוונים!\" – מחביאים מהר את הספרים ומסובבים סביבון. כשהם אומרים \"הלכו!\" – חוזרים ללמוד. שחקו 3 פעמים.",
+  r:{a:"כמה אותיות כתובות על הסביבון?",b:"בכמה ידיים מסובבים סביבון?",op:"+"},
+  next:"בקופסת המשחקים"},
+ {n:4,t:"יהודה המכבי",
+  p:["\"אחרי מתתיהו, הוביל את הלוחמים בנו – יהודה,\" אמר סבא.",
+     "\"קראו לו יהודה המכבי.\" \"כי הוא היה מכה חזק?\" ניחש זיו.",
+     "\"יש אומרים שזה ראשי תיבות: מי כמוך באלים ה'.\"",
+     "נויה ספרה על האצבעות: \"מ-כ-ב-י... זה מסתדר!\""],
+  task:"הכינו מגינים מקרטון או מצלחות חד-פעמיות. כתבו עליהם \"מי כמוך באלים ה'\" וקשטו. הגדולים עוזרים לקטנים לכתוב. שמרו את המגינים – תצטרכו אותם בהמשך!",
+  r:{a:"כמה אותיות יש במילה \"מכבי\"?",b:"כמה בנים היו למתתיהו?",op:"+"},
+  next:"ליד דלת הכניסה"},
+ {n:5,t:"רבים ביד מעטים",
+  p:["\"היוונים היו צבא ענק, עם פילים וכלי נשק,\" סיפר סבא.",
+     "\"והחשמונאים?\" \"מעט לוחמים – אבל עם אמונה גדולה.\"",
+     "\"מי ניצח?\" שאל אחיה, למרות שידע את התשובה.",
+     "\"הקב\"ה מסר גיבורים ביד חלשים, ורבים ביד מעטים.\"",
+     "\"כמו כשאני מנצח את אחיה בשחמט?\" שאל זיו. כולם צחקו."],
+  task:"הילד הכי קטן בבית הוא עכשיו יהודה המכבי! הוא מוביל את כולם, עם המגינים, במצעד ניצחון מסביב לבית, וכולם שרים: \"באנו חושך לגרש\".",
+  r:{a:"במקום הכמה ברשימת הבנים של מתתיהו נמצא יהודה? (רמז: כרטיסייה 2)",b:"כמה דברות יש בעשרת הדברות?",op:"+"},
+  next:"בחדר הילדים, מתחת לכרית"},
+ {n:6,t:"מנקים את בית המקדש",
+  p:["\"כשהחשמונאים הגיעו לבית המקדש, הלב שלהם נשבר,\" סיפר סבא בשקט.",
+     "\"היוונים טימאו אותו והכניסו לשם פסלים.\" \"אז מה עשו?\" שאל נטע.",
+     "\"הפשילו שרוולים, ניקו, טיהרו והחזירו הכול למקום. בכ\"ה בכסלו חנכו מחדש את המקדש.\"",
+     "\"בגלל זה קוראים לזה חנוכה!\" קראה נויה."],
+  task:"יש לכם 5 דקות בדיוק לסדר את חדר הילדים – כמו החשמונאים במקדש. כל אחד מחזיר למקום כמה דברים, גם הקטנים. הפעילו טיימר... התחילו!",
+  r:{free:"חנכו את המקדש בכ\"ה בכסלו. באותיות: כ = 20, ה = 5.",ans:"כ + ה"},
+  next:"במטבח, ליד המקרר"},
+ {n:7,t:"פך השמן החתום",
+  p:["\"עכשיו רצו להדליק את המנורה,\" אמר סבא. \"אבל כל השמן היה טמא.\"",
+     "\"חיפשו וחיפשו, ומצאו פך קטן אחד – חתום בחותם של הכהן הגדול.\"",
+     "\"כמו פקק של בקבוק חדש?\" שאל אורי עוז.",
+     "\"בדיוק! כך ידעו שאף אחד לא נגע בו. אבל היה בו שמן רק ליום אחד...\""],
+  task:"חפשו במטבח בקבוק סגור וחתום שעוד לא נפתח (שמן, מיץ או מים). הניחו אותו במרכז השולחן – זה \"פך השמן\" שלכם.",
+  r:{a:"כמה ימים דלק השמן בסוף?",b:"לכמה ימים הספיק השמן שבפך?",op:"−",ans:"כמה ימים דלק בנס? א − ב"},
+  next:"ליד החלון"},
+ {n:8,t:"הנס של שמונה ימים",
+  p:["\"הדליקו את המנורה עם הפך הקטן,\" סיפר סבא, ועיניו נצצו. \"והשמן דלק...\"",
+     "\"גם ביום השני?\" \"דלק.\" \"וביום השלישי?\" \"דלק!\"",
+     "\"עד מתי?\" שאל זיו בהתרגשות.",
+     "\"שמונה ימים שלמים – עד שהכינו שמן טהור חדש.\"",
+     "\"ולכן,\" סיכם נטע, \"אנחנו מדליקים שמונה ימים.\""],
+  task:"אספו 8 חפצים (כוסות, פקקים או צעצועים) וסדרו אותם בשורה, כמו נרות בחנוכייה. הניחו לידם את \"פך השמן\" ושירו יחד \"מעוז צור\".",
+  r:{a:"כמה נרות מדליקים בלילה השמיני, כולל השמש?",b:"כמה ימים דלק השמן?",op:"+"},
+  next:"על שולחן האוכל"},
+ {n:9,t:"יוצאים מהספר: המטמון!",star:true,
+  p:["\"כל הטיפות צבועות?\" שאל סבא. \"הפך מלא!\"",
+     "\"אז מה המשפט הסודי?\" שאל אחיה בסקרנות.",
+     "סבא חייך: \"עוד כמה צעדים קטנים, ואתם בחוץ.\""],
+  task:"1. קראו את המשפט הסודי מהטיפות, לפי הסדר מ-1 עד 8. 2. סדרו את הכרטיסיות לפי המספרים, וספרו לאבא ולאמא את סיפור חנוכה – כל אחד מספר כרטיסייה אחת. 3. החזירו למקום את כל מה שהוצאתם. 4. קראו יחד בקול גדול את המשפט הסודי!",
+  after:["סבא סגר לאט את הספר. \"המטמון האמיתי הוא האור שאתם מביאים הביתה.\"",
+         "\"אבל...\" קרץ, \"יש גם מטמון אמיתי – מחכה לכם אצל אבא ואמא.\"",
+         "\"נס גדול היה פה!\" צעק זיו."]}
+];
+// חידות: מספרי החלונית, האות מתחת לכל מספר (לפי דף הבדיקה), והמספר הנכון
+const CHECK=[
+ {ids:[2,3,4,5,7,8,11,14,18,20],L:"מונלקשחמקז",ok:11},
+ {ids:[2,3,5,6,7,8,11,13,14,17],L:"טעהשקהרגנפ",ok:8},
+ {ids:[1,3,4,5,6,8,10,12,13,14],L:"סצסנמאכגעפ",ok:5},
+ {ids:[1,3,4,5,9,11,13,14,15,16],L:"שזזככשבהרל",ok:9},
+ {ids:[3,7,10,12,13,15,16,19,20,22],L:"שילצותועדק",ok:13},
+ {ids:[5,15,16,17,19,20,24,25,29,32],L:"קכתאזפישש"+"ה",ok:25},
+ {ids:[1,2,3,4,6,7,8,9,14,15],L:"פבשזצמבסקי",ok:7},
+ {ids:[1,8,9,10,11,15,17,22,24,25],L:"תהתקדקחלתא",ok:17}
+];
+const cardsEl=document.getElementById('cards'),dropsEl=document.getElementById('drops');
+const filled=Array(9).fill(null);   // לפי מספר טיפה 1..8
+function dropSvg(){return '<svg viewBox="0 0 46 60" aria-hidden="true"><path d="M23 4 C23 4 6 26 6 38 a17 17 0 0 0 34 0 C40 26 23 4 23 4 Z"/></svg>';}
+function buildDrops(){
+  dropsEl.innerHTML='';
+  for(let d=1;d<=8;d++){const e=document.createElement('div');e.className='drop';e.id='drop'+d;
+    e.innerHTML=dropSvg()+'<div class="l"></div><span class="no">'+d+'</span>';dropsEl.appendChild(e);}
+  document.getElementById('sentence').textContent='';
+}
+function build(){
+  cardsEl.innerHTML='';filled.fill(null);buildDrops();document.getElementById('finale').hidden=true;
+  CARDS.forEach(c=>{
+    const s=document.createElement('section');s.className='card';s.id='c'+c.n;
+    let h=`<div class="cn">כרטיסייה מספר ${c.n}</div><h3>${c.t}</h3>`+c.p.map(x=>`<p>${x}</p>`).join('');
+    h+=`<div class="task"><b class="t">${c.n===9?'המשימה האחרונה':'המשימה'}</b>${c.task}</div>`;
+    if(c.r){
+      const r=c.r;h+=`<div class="riddle"><b class="t">חידה ${c.n}</b>`;
+      if(r.free)h+=`<div>${r.free}</div><div class="ans">התשובה: ${r.ans}</div>`;
+      else h+=`<div>א. ${r.a}</div><div>ב. ${r.b}</div><div class="ans">${r.ans||('התשובה: א '+r.op+' ב')}</div>`;
+      h+=`</div>`;
+      const k=CHECK[c.n-1];
+      h+=`<div class="win"><small>חלונית הבדיקה: חשבו את התשובה, ופתחו רק את הדלת שמתחת למספר שיצא לכם. יצא ✓? כתבו את האות בטיפה ${DROP_OF[c.n-1]}.</small><div class="doors">`+
+         k.ids.map((id,i)=>`<div class="door" data-i="${i}"><span class="num">${id}</span><button type="button" aria-label="פתיחת הדלת של המספר ${id}">?</button></div>`).join('')+
+         `</div><div class="msg" role="status" aria-live="polite"></div></div>`;
+    }
+    if(c.after)h+=c.after.map(x=>`<p>${x}</p>`).join('');
+    if(c.next)h+=`<div class="next">📍 הפתק הבא נמצא ${c.next}.<span class="hide">המקום לא מתאים? כתבו מקום אחר.</span></div>`;
+    s.innerHTML=h;cardsEl.appendChild(s);
+    if(c.r)s.querySelectorAll('.door').forEach(d=>d.querySelector('button').addEventListener('click',()=>openDoor(c.n,d)));
+  });
+}
+function openDoor(n,d){
+  const k=CHECK[n-1],i=+d.dataset.i,sec=document.getElementById('c'+n),msg=sec.querySelector('.msg'),b=d.querySelector('button');
+  sec.querySelectorAll('.door.open.no').forEach(o=>{o.classList.remove('open','no');o.querySelector('button').textContent='?';});
+  if(d.classList.contains('open'))return;
+  const good=k.ids[i]===k.ok,letter=k.L[i];
+  d.classList.add('open',good?'yes':'no');
+  b.innerHTML=`<span class="let">${letter}</span><span class="mk">${good?'✓':'✗'}</span>`;b.classList.add('flip');
+  if(good){
+    const drop=DROP_OF[n-1];filled[drop]=letter;sec.classList.add('done');
+    const e=document.getElementById('drop'+drop);e.classList.add('full');e.querySelector('.l').textContent=letter;
+    msg.className='msg ok';msg.textContent=`נכון! כתבו את האות ${letter} בטיפה ${drop}.`;
+    sec.querySelectorAll('.door button').forEach(x=>x.disabled=true);
+    if(filled.slice(1).every(Boolean)){
+      const w=filled.slice(1).join('');
+      document.getElementById('sentence').textContent=w.slice(0,5)+' '+w.slice(5);
+      document.getElementById('finale').hidden=false;
+      document.getElementById('finale').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  }else{msg.className='msg no';msg.textContent='לא נכון. הדלת תיסגר כשתבחרו מספר אחר. נסו שוב!';}
+}
+document.getElementById('reset').addEventListener('click',()=>{build();window.scrollTo({top:0,behavior:'smooth'});});
+build();
+</script>
+</body>
+</html>
