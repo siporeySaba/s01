@@ -31,7 +31,7 @@ const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Jerusalem
 const sheets = JSON.parse(fs.readFileSync(new URL("alon/sheets.json", ROOT), "utf8"));
 const force = process.env.FORCE_FILE;
 const sheet = force ? sheets.find(s => s.file === force)
-  : [...sheets].reverse().find(s => s.sendOn <= today);
+  : [...sheets].reverse().find(s => s.sendOn <= today && !s.noEmail);
 if (!sheet) { console.log("אין עלון לשליחה היום"); process.exit(0); }
 const logRef = db.collection("newsletter_sent").doc(sheet.file.replace(/\W/g, "_"));
 if (!force && !process.env.TEST_TO && (await logRef.get()).exists) { console.log("העלון כבר נשלח:", sheet.file); process.exit(0); }
