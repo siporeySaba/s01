@@ -271,6 +271,9 @@ const urls = [
   `  <url><loc>${SITE}activities.html</loc><lastmod>2026-11-17</lastmod></url>`,
   `  <url><loc>${SITE}alon.html</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
   `  <url><loc>${SITE}halachot.html</loc><lastmod>2026-11-23</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>`,
+  `  <url><loc>${SITE}pach-hashemen.html</loc><lastmod>2026-12-06</lastmod></url>`,
+  `  <url><loc>${SITE}pach-online.html</loc><lastmod>2026-12-06</lastmod></url>`,
+  `  <url><loc>${SITE}personal.html</loc><lastmod>2026-12-06</lastmod></url>`,
   ...HUBS.map(h => `  <url><loc>${SITE}${h.file}</loc><lastmod>${lastmod(publicEps.find(e => e.series === h.series)?.when.date || new Date())}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>`),
   ...publicEps.filter(ep => ep.series !== "shorts").map(ep => `  <url><loc>${SITE}ep/${ep.vid}.html</loc><lastmod>${lastmod(ep.when.date)}</lastmod></url>`)
 ];
