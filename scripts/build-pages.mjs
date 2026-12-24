@@ -89,6 +89,7 @@ const FOLLOW_HTML = `
         <a class="btn btn-spotify" href="https://open.spotify.com/show/033fWrnJ6gp7UtVx9CK6Io" target="_blank" rel="noopener"><i class="fa-brands fa-spotify"></i> בספוטיפיי</a>
         <a class="btn btn-youtube" href="https://www.youtube.com/channel/UCldwZhwQyvnU03udHWtJ69Q?sub_confirmation=1" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> הרשמה לערוץ</a>
       </div>
+      <p class="follow-alon"><i class="fa-solid fa-envelope-open-text"></i> <a href="alon.html#signup">עלון לשולחן שבת: הסיפור, שאלות לשיחה וחידה, בכל יום רביעי במייל</a></p>
     </section>`;
 
 // ---------- נתונים ----------
@@ -158,6 +159,14 @@ for (const ep of all) {
     publisher: { "@type": "Organization", name: "סיפורי סבא", logo: { "@type": "ImageObject", url: `${SITE}img/logo.jpg` } }
   };
 
+  const hubName = ep.series === "parasha" ? "פרשת השבוע לילדים" : "סיפורי צדיקים לילדים";
+  const hubFile = ep.series === "parasha" ? "parasha.html" : "tzadikim.html";
+  const crumbs = { "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "סיפורי סבא", item: SITE },
+    { "@type": "ListItem", position: 2, name: hubName, item: SITE + hubFile },
+    { "@type": "ListItem", position: 3, name: cleanT, item: url } ] };
+  const ldAll = { "@context": "https://schema.org", "@graph": [Object.assign({}, ld, { "@context": undefined }), crumbs] };
+
   const head = `<base href="../">
 <title>${esc(pageTitle)}</title>
 <meta name="description" content="${esc(metaDesc)}">
@@ -167,7 +176,7 @@ for (const ep of all) {
 <meta property="og:image" content="${thumbUrl}">
 <meta property="og:url" content="${url}">
 <meta property="og:type" content="video.other">
-<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`;
+<script type="application/ld+json">${JSON.stringify(ldAll).replace(/</g, "\\u003c")}</script>`;
 
   const related = relatedFor(ep);
   const more = related.map(e => `
@@ -225,9 +234,12 @@ const card = ep => `
 for (const h of HUBS) {
   const eps = publicEps.filter(e => e.series === h.series);
   const url = SITE + h.file;
-  const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: h.title, url, inLanguage: "he", description: h.desc,
+  const hubLd = { "@type": "CollectionPage", name: h.title, url, inLanguage: "he", description: h.desc,
     isPartOf: { "@id": SITE + "#website" },
     mainEntity: { "@type": "ItemList", numberOfItems: eps.length, itemListElement: eps.map((e, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}ep/${e.vid}.html`, name: shortTitle(e.title) })) } };
+  const ld = { "@context": "https://schema.org", "@graph": [hubLd, { "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "סיפורי סבא", item: SITE },
+    { "@type": "ListItem", position: 2, name: h.h1, item: url } ] }] };
   const html = shell
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(h.title)} | סיפורי סבא</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(h.desc)}">`)
