@@ -16,12 +16,13 @@ const db = admin.firestore();
 // 1. בקשות הסרה: מוחקים את הנרשם ואת הבקשה
 const unsubs = await db.collection("unsubscribes").get();
 for (const u of unsubs.docs) {
-  const sub = await db.collection("subscribers").doc(u.id).get();
-  if (sub.exists) {
-    // מוחקים גם הרשמות כפולות של אותו מייל
-    const same = await db.collection("subscribers").where("email", "==", sub.data().email).get();
+  for (const list of ["subscribers", "subscribers_gan"]) {
+    const sub = await db.collection(list).doc(u.id).get();
+    if (!sub.exists) continue;
+    // מוחקים גם הרשמות כפולות של אותו מייל באותה רשימה
+    const same = await db.collection(list).where("email", "==", sub.data().email).get();
     for (const d of same.docs) if (!dry) await d.ref.delete();
-    console.log("הוסר:", sub.data().email.replace(/(.).*@/, "$1***@"));
+    console.log("הוסר:", list, sub.data().email.replace(/(.).*@/, "$1***@"));
   }
   if (!dry) await u.ref.delete();
 }

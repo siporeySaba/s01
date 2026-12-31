@@ -27,6 +27,18 @@ service cloud.firestore {
       allow read, update, delete: if false;
     }
 
+    // הרשמה לעלון לגננות ולמורות (רשימה נפרדת)
+    match /subscribers_gan/{token} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'consent', 'createdAt'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() < 200
+        && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+        && (!('name' in request.resource.data) || (request.resource.data.name is string && request.resource.data.name.size() < 100))
+        && request.resource.data.consent == true
+        && token.size() >= 20;
+      allow read, update, delete: if false;
+    }
+
     // בקשות הסרה: נוצרות מהקישור במייל ומעובדות בשליחה הבאה
     match /unsubscribes/{token} {
       allow create: if request.resource.data.keys().hasOnly(['at']) && token.size() >= 20;
