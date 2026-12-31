@@ -73,6 +73,7 @@ gtag('config', 'G-XWX9C43JV9');
       <p class="gan-tag">🧸 לגננות ולמורות</p>
       <h2>הניוזלטר לגן: הרשמה לגננות ולמורות</h2>
       <p>עלון <b>מקוצר ומותאם לגיל הגן</b>, שנשלח ישירות למייל שלכן. זה <b>לא</b> העלון הרגיל לשולחן השבת: אם אתן גננות או מורות, <b>זו ההרשמה בשבילכן</b>.</p>
+      <ul class="about-list" id="ganList" hidden></ul>
       <form id="ganForm" class="alon-form" novalidate>
         <label><span>שם <small style="font-weight:400;opacity:.7">(לא חובה)</small></span><input name="name" type="text" maxlength="80" autocomplete="name" placeholder="איך לפנות אלייך?"></label>
         <label><span>כתובת מייל</span><input name="email" type="email" required maxlength="190" autocomplete="email" dir="ltr" placeholder="name@example.com"></label>
@@ -148,6 +149,15 @@ fetch("alon/sheets.json", { cache: "no-store" }).then(r => r.json()).then(list =
   }
   document.getElementById("alonList").innerHTML = items.map(x =>
     `<li><b>${x.parasha}</b>: ${x.summary} <a href="alon/${x.file}" target="_blank" rel="noopener">להורדת העלון (PDF)</a></li>`).join("") || "<li>בקרוב…</li>";
+}).catch(() => {});
+
+// העלונים לגן (החדש ראשון)
+fetch("alon/gan-sheets.json", { cache: "no-store" }).then(r => r.json()).then(list => {
+  const today = new Date().toISOString().slice(0, 10);
+  const ul = document.getElementById("ganList");
+  ul.innerHTML = list.filter(x => x.sendOn <= today).reverse().map(x =>
+    `<li><b>העלון לגן, ${x.parasha}</b> <a href="alon/${x.file}" target="_blank" rel="noopener">להורדת העלון (PDF)</a></li>`).join("");
+  ul.hidden = !ul.innerHTML;
 }).catch(() => {});
 
 // הסרה מהרשימה: alon.html?unsub=TOKEN
